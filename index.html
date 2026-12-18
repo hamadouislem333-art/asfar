@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مسار للسياحة والأسفار | رحلات منظمة وحجز سريع</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #f59e0b;
+      --bg: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --card-bg: #ffffff;
+      --danger: #dc2626;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      background: #ffffff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-container {
+      max-width: 1150px;
+      margin: auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .logo span { color: var(--accent); }
+    .nav-btn {
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+    .nav-btn:hover { background: var(--primary-dark); }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(rgba(15, 23, 42, 0.62), rgba(15, 23, 42, 0.68)),
+                  url('https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+      color: #fff;
+      text-align: center;
+      padding: 95px 20px;
+    }
+    .hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    .hero p {
+      font-size: 1.05rem;
+      max-width: 650px;
+      margin: 0 auto 28px;
+      color: #e2e8f0;
+    }
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      font-size: 0.95rem;
+      transition: 0.2s;
+    }
+    .btn-primary { background: var(--accent); color: #0f172a; }
+    .btn-primary:hover { background: #d97706; color: #fff; }
+    .btn-outline { background: transparent; border: 2px solid #fff; color: #fff; }
+    .btn-outline:hover { background: #fff; color: #0f172a; }
+
+    /* Sections */
+    .container {
+      max-width: 1150px;
+      margin: auto;
+      padding: 60px 20px;
+    }
+    .section-title {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .section-title h2 {
+      font-size: 1.8rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+    .section-title p { color: var(--muted); }
+
+    /* Filter Buttons */
+    .filters {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+    .filter-btn {
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Trips Grid */
+    .trips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+    .trip-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s;
+    }
+    .trip-card:hover { transform: translateY(-4px); }
+    .trip-img-wrap { position: relative; height: 195px; }
+    .trip-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .badge-seats {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--danger);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .trip-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .trip-body h3 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+    .trip-meta {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .trip-price {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 14px;
+    }
+    .trip-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+    }
+    .trip-actions button {
+      flex: 1;
+      padding: 10px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      font-size: 0.9rem;
+    }
+    .btn-details { background: #e2e8f0; color: var(--text); }
+    .btn-book { background: var(--primary); color: #fff; }
+    .btn-book:hover { background: var(--primary-dark); }
+
+    /* Booking Form */
+    .booking-section {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 36px 24px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+      max-width: 720px;
+      margin: auto;
+    }
+    .form-group { margin-bottom: 16px; }
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .form-group input:focus, .form-group select:focus {
+      border-color: var(--primary);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 600px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .submit-btn:hover { background: var(--primary-dark); }
+    .success-msg {
+      display: none;
+      margin-top: 18px;
+      padding: 14px;
+      background: #dcfce7;
+      color: #166534;
+      border-radius: 10px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 200;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .modal-box {
+      background: #fff;
+      border-radius: var(--radius);
+      max-width: 520px;
+      width: 100%;
+      padding: 24px;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .modal-box h3 { color: var(--primary-dark); margin-bottom: 10px; }
+    .modal-box ul { padding-right: 20px; margin: 12px 0 18px; color: #334155; }
+
+    /* WhatsApp Floating */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: #25d366;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 800;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+      z-index: 150;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 40px;
+      border-top: 1px solid #e2e8f0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <div class="logo">مسار <span>للسياحة</span></div>
+      <a href="#booking" class="nav-btn">احجز الآن</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>رحلات منظمة داخل وخارج الوطن</h1>
+    <p>اطّلع على البرامج والأسعار والمقاعد المتبقية بوضوح، واحجز مكانك في أقل من دقيقة دون انتظار الرد على الرسائل.</p>
+    <div class="hero-actions">
+      <a href="#trips" class="btn btn-primary">تصفح الرحلات المتاحة</a>
+      <a href="#booking" class="btn btn-outline">طلب حجز سريع</a>
+    </div>
+  </section>
+
+  <!-- Trips -->
+  <section class="container" id="trips">
+    <div class="section-title">
+      <h2>الرحلات المتاحة حالياً</h2>
+      <p>اختر وجهتك المفضلة للاطلاع على البرنامج أو تأكيد الحجز</p>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterTrips('all', this)">الكل</button>
+      <button class="filter-btn" onclick="filterTrips('domestic', this)">سياحة داخلية</button>
+      <button class="filter-btn" onclick="filterTrips('umrah', this)">عمرة</button>
+      <button class="filter-btn" onclick="filterTrips('international', this)">رحلات خارجية</button>
+    </div>
+
+    <div class="trips-grid" id="tripsGrid"></div>
+  </section>
+
+  <!-- Booking Form -->
+  <section class="container" id="booking">
+    <div class="booking-section">
+      <div class="section-title" style="margin-bottom: 22px;">
+        <h2>نموذج الحجز السريع</h2>
+        <p>املأ بياناتك وسيتواصل معك فريق الوكالة لتأكيد مقعدك</p>
+      </div>
+
+      <form id="bookingForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fullName">الاسم الكامل</label>
+            <input type="text" id="fullName" required placeholder="مثال: أحمد بن علي">
+          </div>
+          <div class="form-group">
+            <label for="phone">رقم الهاتف / واتساب</label>
+            <input type="tel" id="phone" required placeholder="مثال: 0550123456">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="destination">الرحلة المطلوبة</label>
+          <select id="destination" required></select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="people">عدد الأشخاص</label>
+            <input type="number" id="people" min="1" max="20" value="1" required>
+          </div>
+          <div class="form-group">
+            <label for="date">تاريخ الرحلة المفضل</label>
+            <input type="date" id="date" required>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn">تأكيد طلب الحجز</button>
+        <div class="success-msg" id="successMsg"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="tripModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <h3 id="modalTitle"></h3>
+      <p id="modalPrice" style="font-weight:800; color:#0f766e;"></p>
+      <ul id="modalDetails"></ul>
+      <button class="submit-btn" id="modalBookBtn">احجز هذه الرحلة الآن</button>
+    </div>
+  </div>
+
+  <!-- WhatsApp Float -->
+  <a class="whatsapp-float" href="https://wa.me/213550000000" target="_blank">تواصل عبر واتساب</a>
+
+  <footer>
+    © 2026 مسار للسياحة والأسفار — نموذج تجريبي (Demo)
+  </footer>
+
+  <script>
+    const trips = [
+      {
+        id: "timimoun",
+        title: "عطلة في تيميمون (الواحة الحمراء)",
+        category: "domestic",
+        duration: "4 أيام / 3 ليالي",
+        price: "35,000 دج",
+        seats: "تبقى 4 مقاعد فقط",
+        img: "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=800&q=80",
+        details: [
+          "النقل ذهاباً وإياباً بحافلة مكيفة ومريحة",
+          "إقامة 3 ليالي مع فطور الصباح والعشاء",
+          "خرجات سياحية (القصور القديمة، الكثبان الرملية، الغروب)",
+          "مرشد سياحي محلي طوال الرحلة"
+        ]
+      },
+      {
+        id: "istanbul",
+        title: "رحلة إسطنبول الساحرة",
+        category: "international",
+        duration: "7 أيام / 6 ليالي",
+        price: "145,000 دج",
+        seats: "تبقى 6 مقاعد",
+        img: "https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=800&q=80",
+        details: [
+          "تذكرة الطيران ذهاباً وإياباً",
+          "فندق 4 نجوم مع فطور الصباح",
+          "الاستقبال والتوصيل من وإلى المطار",
+          "جولة مضيق البوسفور وزيارة أهم المعالم"
+        ]
+      },
+      {
+        id: "umrah",
+        title: "عمرة اقتصادية شاملة",
+        category: "umrah",
+        duration: "14 يوماً",
+        price: "198,000 دج",
+        seats: "أماكن محدودة",
+        img: "https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=800&q=80",
+        details: [
+          "تذكرة طيران مباشرة + التأشيرة",
+          "فنادق قريبة من الحرم في مكة والمدينة",
+          "النقل الداخلي بحافلات حديثة",
+          "مرافقة وإرشاد ديني طوال الرحلة"
+        ]
+      },
+      {
+        id: "tunisia",
+        title: "رحلة تونس (الحمامات وسوسة)",
+        category: "international",
+        duration: "6 أيام / 5 ليالي",
+        price: "52,000 دج",
+        seats: "تبقى 3 مقاعد فقط",
+        img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80",
+        details: [
+          "النقل ذهاباً وإياباً بحافلة سياحية",
+          "إقامة 5 ليالي في فندق 4 نجوم (نصف إقامة)",
+          "خرجات ترفيهية اختيارية للمدينة القديمة والميناء"
+        ]
+      }
+    ];
+
+    const grid = document.getElementById("tripsGrid");
+    const destinationSelect = document.getElementById("destination");
+
+    // Populate select dropdown
+    trips.forEach(t => {
+      const opt = document.createElement("option");
+      opt.value = t.title;
+      opt.textContent = `${t.title} (${t.price})`;
+      destinationSelect.appendChild(opt);
+    });
+
+    function renderTrips(filter = "all") {
+      grid.innerHTML = "";
+      const filtered = filter === "all" ? trips : trips.filter(t => t.category === filter);
+      filtered.forEach(trip => {
+        const card = document.createElement("div");
+        card.className = "trip-card";
+        card.innerHTML = `
+          <div class="trip-img-wrap">
+            <img src="${trip.img}" alt="${trip.title}">
+            <span class="badge-seats">${trip.seats}</span>
+          </div>
+          <div class="trip-body">
+            <h3>${trip.title}</h3>
+            <div class="trip-meta">${trip.duration}</div>
+            <div class="trip-price">ابتداءً من ${trip.price}</div>
+            <div class="trip-actions">
+              <button class="btn-details" onclick="openModal('${trip.id}')">التفاصيل</button>
+              <button class="btn-book" onclick="selectAndScroll('${trip.title}')">احجز الآن</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function filterTrips(category, btn) {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderTrips(category);
+    }
+
+    function selectAndScroll(title) {
+      destinationSelect.value = title;
+      document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function openModal(id) {
+      const trip = trips.find(t => t.id === id);
+      document.getElementById("modalTitle").textContent = trip.title;
+      document.getElementById("modalPrice").textContent = `${trip.duration} — ابتداءً من ${trip.price}`;
+      const list = document.getElementById("modalDetails");
+      list.innerHTML = trip.details.map(d => `<li>${d}</li>`).join("");
+      document.getElementById("modalBookBtn").onclick = () => {
+        closeModal();
+        selectAndScroll(trip.title);
+      };
+      document.getElementById("tripModal").style.display = "flex";
+    }
+
+    function closeModal() {
+      document.getElementById("tripModal").style.display = "none";
+    }
+
+    document.getElementById("bookingForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const name = document.getElementById("fullName").value;
+      const dest = document.getElementById("destination").value;
+      const people = document.getElementById("people").value;
+      const msg = document.getElementById("successMsg");
+
+      msg.style.display = "block";
+      msg.innerHTML = `شكراً لك يا ${name}! تم استلام طلب حجزك لـ "${dest}" (${people} أشخاص). سيتواصل معك فريق الوكالة قريباً لتأكيد المقعد.`;
+      this.reset();
+    });
+
+    renderTrips();
+  </script>
+</body>
+</html>
